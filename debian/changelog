@@ -1,3 +1,18 @@
+calypso-pdf (1.0.7~noble1) noble; urgency=medium
+
+  * Organiser les pages d'un PDF protégé garde son mot de passe (il
+    était retiré sans rien dire), et le sommaire et le titre du
+    document.
+  * Fermer pendant la saisie d'un champ ne perd plus le texte.
+  * Document changé par un autre programme : question avant de
+    l'écraser ; recharger demande aussi s'il y a des annotations.
+  * Extension oubliée dans « Enregistrer sous » : aucun fichier écrasé.
+  * Document ouvert par un lien symbolique : enregistré, il n'est plus
+    marqué comme modifié.
+  * Mots de passe commençant par « - » acceptés.
+
+ -- Tof <nourpon@gmail.com>  Tue, 22 Dec 2026 06:13:19 +0000
+
 calypso-pdf (1.0.6~noble1) noble; urgency=medium
 
   * Compresser et aplatir un filigrane marchent de nouveau dans un

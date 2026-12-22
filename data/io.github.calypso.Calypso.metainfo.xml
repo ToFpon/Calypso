@@ -74,6 +74,18 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.7" date="2026-12-22">
+      <description>
+        <ul>
+          <li>Organizing the pages of a protected PDF keeps its password (it was silently removed), and the outline and title of the document</li>
+          <li>Closing while typing in a field no longer loses the text</li>
+          <li>Document changed by another program: asks before overwriting it; reloading also asks when there are annotations</li>
+          <li>Forgotten extension in Save As: no file is overwritten</li>
+          <li>A document opened through a symbolic link is no longer marked as modified once saved</li>
+          <li>Passwords starting with “-” are accepted</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.6" date="2026-11-23">
       <description>
         <ul>
