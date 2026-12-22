@@ -50,6 +50,9 @@ def _save_as_row(dialog, title, path):
 
 
 def _out(row) -> str:
+    raw = getattr(row, "_raw", "")
+    if raw and row.get_text() == shown(raw):
+        return raw                              # dossier au nom non UTF-8 : le vrai chemin, pas « � »
     out = row.get_text().strip()
     return out if out.lower().endswith(".pdf") else out + ".pdf"
 
@@ -64,7 +67,9 @@ class CompressDialog:
         path = window.path
         self.dialog, page, action = dialog_shell(tr("Compresser le PDF"), tr("Compresser"), 540, 480)
         g = Adw.PreferencesGroup()
-        row = Adw.ActionRow(title=shown(os.path.basename(path)), use_markup=False)
+        row = Adw.ActionRow()
+        row.set_use_markup(False)               # AVANT le titre : « Tom & Léa.pdf » s'affichait vide
+        row.set_title(shown(os.path.basename(path)))
         row.set_subtitle(human_size(os.path.getsize(path)))
         row.add_prefix(Gtk.Image(icon_name="x-office-document-symbolic"))
         g.add(row)
@@ -107,7 +112,9 @@ class CompressDialog:
 
 class _MergeRow(Adw.ActionRow):
     def __init__(self, dialog: "MergeDialog", path: str, password: str = ""):
-        super().__init__(title=shown(os.path.basename(path)), use_markup=False)
+        super().__init__()
+        self.set_use_markup(False)
+        self.set_title(shown(os.path.basename(path)))
         self.set_subtitle(shown(os.path.dirname(path)))
         self.path, self.password, self.dialog = path, password, dialog
         self.set_title_lines(1)

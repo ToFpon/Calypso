@@ -363,6 +363,7 @@ def path_row(title: str, path: str, on_browse: Callable, icon: str = "folder-ope
     """Ligne « chemin » avec bouton Parcourir (repris d'Odysseus)."""
     from ..i18n import tr
     row = Adw.EntryRow(title=title, text=shown(path))
+    row._raw = path
     btn = Gtk.Button(icon_name=icon, valign=Gtk.Align.CENTER, tooltip_text=tr("Parcourir…"), css_classes=["flat"])
     btn.connect("clicked", lambda *_: on_browse(row))
     row.add_suffix(btn)

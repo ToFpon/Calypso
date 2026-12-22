@@ -89,8 +89,7 @@ class Welcome(Gtk.ScrolledWindow):
                            halign=Gtk.Align.END, valign=Gtk.Align.START, margin_top=4, margin_end=4,
                            css_classes=["circular", "osd", "calypso-recent-remove"])
         close.set_opacity(0)
-        close.connect("clicked", lambda *_: self.window.activate_action(
-            "win.forget-recent", GLib.Variant.new_string(path)))
+        close.connect("clicked", lambda *_: self.window._forget_recent(path))
         tile.add_overlay(close)
         tile._close = close
         hover = Gtk.EventControllerMotion()
@@ -106,13 +105,14 @@ class Welcome(Gtk.ScrolledWindow):
 
     def _menu(self, btn, x, y):
         menu = Gio.Menu()
+        uri = Gio.File.new_for_path(btn._path).get_uri()        # un chemin non UTF-8 n'entre pas dans un Variant
         item = Gio.MenuItem.new(tr("Ouvrir dans une nouvelle fenêtre"), None)
-        item.set_action_and_target_value("win.open-path-new", GLib.Variant.new_string(btn._path))
+        item.set_action_and_target_value("win.open-path-new", GLib.Variant.new_string(uri))
         menu.append_item(item)
         item = Gio.MenuItem.new(tr("Afficher dans le dossier"), None)
-        item.set_action_and_target_value("win.show-path", GLib.Variant.new_string(btn._path))
+        item.set_action_and_target_value("win.show-path", GLib.Variant.new_string(uri))
         menu.append_item(item)
         item = Gio.MenuItem.new(tr("Retirer de la liste"), None)
-        item.set_action_and_target_value("win.forget-recent", GLib.Variant.new_string(btn._path))
+        item.set_action_and_target_value("win.forget-recent", GLib.Variant.new_string(uri))
         menu.append_item(item)
         popup_menu(btn, menu, x, y)

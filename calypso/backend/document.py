@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import os
+import secrets
 import threading
 from dataclasses import dataclass, field
 from typing import Optional
@@ -190,7 +191,7 @@ class _AnnotsMixin:
 
     def _changed(self, i: int):
         self._annots.pop(i, None)
-        self.dirty = True
+        self.touch()
 
     def _stamp(self, a, color, author):
         if color is not None:
@@ -387,20 +388,42 @@ class _AnnotsMixin:
         # une case radio change aussi les autres du groupe : toute la page est relue
         self._fields.pop(info.page, None)
         self._touched[(info.page, info.rect, info.name)] = (info, value)
-        self.dirty = True
+        self.touch()
 
     # -- enregistrement ----------------------------------------------------------------------------
-    def save(self, dst: str):
+    @property
+    def dirty(self) -> bool:
+        """Annotations ou champs changés depuis l'ouverture ou le dernier enregistrement."""
+        return self._rev != self._saved_rev
+
+    @dirty.setter
+    def dirty(self, on: bool):
+        if on:
+            self.touch()
+        else:
+            self._saved_rev = self._rev
+
+    def touch(self):
+        self._rev += 1
+
+    def saved_as(self, dst: str, rev: int):
+        """Le document suit le fichier où il vient d'être enregistré (« Enregistrer sous »)."""
+        self.path = dst
+        self._saved_rev = rev
+
+    def save(self, dst: str) -> int:
         """Écrit le document (annotations et champs compris) sous un nom caché du dossier de
         destination, le met sur disque, puis le pose d'un coup (os.replace) : jamais de fichier à
         moitié écrit, l'ancien reste si ça échoue. Les droits d'un fichier remplacé sont gardés.
-        Lien symbolique : le VRAI fichier est remplacé, le lien reste (avant : remplacé par un fichier)."""
+        Lien symbolique : le VRAI fichier est remplacé, le lien reste (avant : remplacé par un fichier).
+        Renvoie la version écrite : ce qui est changé PENDANT l'écriture reste « à enregistrer »."""
         if os.path.islink(dst):
             dst = os.path.realpath(dst)
         folder = os.path.dirname(os.path.abspath(dst)) or "."
-        tmp = os.path.join(folder, f".{os.path.basename(dst)}.calypso-{os.getpid()}.tmp")
+        tmp = os.path.join(folder, f".calypso-{secrets.token_hex(6)}.tmp")
         try:
             with self.lock:
+                rev = self._rev
                 ok = self.doc.save(GLib.filename_to_uri(os.path.abspath(tmp), None))
             if not ok or not os.path.exists(tmp):
                 raise OSError("save failed")
@@ -431,8 +454,9 @@ class _AnnotsMixin:
         except BaseException:
             _unlink(tmp)
             raise
-        if os.path.abspath(dst) == os.path.abspath(self.path):
-            self.dirty = False
+        if os.path.realpath(dst) == os.path.realpath(self.path):    # ouvert par un lien : le même fichier
+            self._saved_rev = rev
+        return rev
 
 
 def _unlink(path: str):
@@ -459,7 +483,7 @@ class Document(_AnnotsMixin):
         self._fields: dict[int, list] = {}
         self._touched: dict = {}
         self._quads: dict = {}               # surlignages posés par nous : leurs quadrilatères (copie)             # champs remplis : (page, rect, nom) → (FieldInfo, valeur)
-        self.dirty = False                   # annotations ou champs changés depuis l'ouverture
+        self._rev = self._saved_rev = 0      # voir « dirty »
         self.title = _text(doc.props.title).strip()
 
     # -- ouverture ------------------------------------------------------------------------------

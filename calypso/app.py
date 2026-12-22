@@ -44,6 +44,8 @@ class CalypsoApp(Adw.Application):
         icons = os.path.join(DATA_DIR, "icons")
         if os.path.isdir(icons):
             Gtk.IconTheme.get_for_display(display).add_search_path(icons)
+        from .ui.organizer import sweep_undo
+        sweep_undo()
         from .ui.preferences import apply_theme
         apply_theme()
         for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -136,6 +138,7 @@ class CalypsoApp(Adw.Application):
         pending = False
         for w in self.windows():
             w.save_state()
+            w.commit_edits()
             if w.document is not None and w.document.dirty:
                 pending = True
                 w.present()

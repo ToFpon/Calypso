@@ -19,6 +19,11 @@ STATE_KEYS = {"page": int, "offset": float, "zoom_mode": str, "scale": float, "r
               "continuous": bool, "dual": bool, "dual_cover": bool, "night": bool, "sidebar": bool}
 
 
+def _when(entry: dict) -> float:
+    t = entry.get("time")
+    return float(t) if isinstance(t, (int, float)) else 0.0
+
+
 def _key(path: str) -> str:
     return os.path.realpath(path)
 
@@ -79,7 +84,7 @@ class History:
     def recent(self, limit: int = 40) -> list[tuple[str, dict]]:
         """Documents récents encore présents, le plus récent d'abord."""
         out = []
-        for path, entry in sorted(self.entries.items(), key=lambda kv: -float(kv[1].get("time", 0) or 0)):
+        for path, entry in sorted(self.entries.items(), key=lambda kv: -_when(kv[1])):
             if os.path.isfile(path):
                 out.append((path, entry))
                 if len(out) >= limit:
@@ -90,8 +95,9 @@ class History:
         try:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             tmp = self.path + ".tmp"
+            # ASCII : un seul chemin non UTF-8 (vieille clé) empêchait tout enregistrement
             with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump(self.entries, fh, ensure_ascii=False)
+                json.dump(self.entries, fh, ensure_ascii=True)
             os.replace(tmp, self.path)
         except OSError:
             pass

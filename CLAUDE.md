@@ -167,6 +167,25 @@ i18n, réglages, fonctionnalités, vrais dialogues, tests, paquet.
   Ctrl+S (`Document.save`) remplaçaient le LIEN par un fichier, le vrai PDF restait tel quel → `realpath`.
 - `page_count` : sortie de qpdf en `errors="replace"`.
 
+## Chasse de décembre 2026 (tests `test_hunt`, `chasse_decembre` d'ui_smoke : ils échouent sur l'ancien code)
+
+- « Organiser » un PDF protégé RETIRAIT son mot de passe sans rien dire (copie déchiffrée remise à sa place), et perdait
+  sommaire et titre : `arrange(whole=True)` = `qpdf --password=… src --pages . …` (chiffrement et sommaire gardés).
+  Extraire / Éclater : `whole=False` (`--empty`, pages seules).
+- Document ouvert par un lien symbolique : enregistré, il restait « modifié » (chemins comparés par `realpath`).
+- `Document.dirty` = compteur de changements (`touch`, `_rev`) : une annotation posée PENDANT l'écriture reste à
+  enregistrer. Une seule écriture à la fois (`_save_next`).
+- Fichier réécrit par un autre programme pendant qu'on annote : question avant de l'écraser (`_stamp`). Ctrl+R avec des
+  modifications : question. « Annuler » d'Organiser refusé si le document a changé depuis.
+- Champ ou commentaire en cours de saisie : `commit_edits` avant fermer / enregistrer / outils (la saisie du premier champ
+  était perdue en fermant, et Ctrl+S était grisé).
+- Gtk.TextView (commentaire, champ sur plusieurs lignes) : raccourcis rendus au texte (Ctrl+Z y retirait la note).
+- Extension oubliée dans « Enregistrer sous » : `with_ext`, nom libre (« rapport » écrasait « rapport.pdf » sans question).
+- Chemin non UTF-8 : historique et réglages en ASCII (plus rien n'était retenu). Mot de passe commençant par « - » :
+  `--user-password=`. Copies d'« Annuler » (~/.cache/calypso/undo) balayées après un jour. Noms avec « & » dans les outils.
+- LAISSÉ : fusionner / caviarder ne gardent pas le sommaire ; caviarder ou extraire d'un PDF protégé donne une copie
+  SANS mot de passe (nouveau fichier).
+
 ## Publication (comme Nausicaa)
 
 Nom du PAQUET, de la COMMANDE et du PROCESSUS : `calypso-pdf` (depuis 1.0.1 ; processus depuis 1.0.4 — le

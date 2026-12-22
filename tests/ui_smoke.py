@@ -789,6 +789,79 @@ def presentation_impression(win):
 
 
 @step
+def chasse_decembre(win):
+    """Décembre 2026 : saisie, enregistrement, lien symbolique, changement sur le disque, Ctrl+R."""
+    from calypso.backend.document import Document
+    dialogs = lambda: [d for d in Gtk.Window.list_toplevels() if isinstance(d, Adw.MessageDialog) and d.get_visible()]
+    base = os.path.join(TMP, "chasse")
+    os.makedirs(base)
+    form = os.path.join(base, "formulaire.pdf")
+    samples.make_form(form)
+    w = app.open_path(form, new_window=True)
+    yield Wait(5, until=lambda: w.document is not None)
+    yield Wait(0.4)
+    w.annotator.activate_field(next(f for f in w.document.fields(0) if f.name == "nom"))
+    yield Wait(0.2)
+    w.view.editor_widget().set_text("Ulysse")
+    check(w.lookup_action("save").get_enabled(), "saisie du premier champ : Ctrl+S possible")
+    w.close()
+    yield Wait(0.5)
+    check(bool(dialogs()) and w.get_visible(), "fermer pendant la saisie : question, texte gardé")
+    for d in dialogs():
+        d.response("save")
+        d.close()
+    yield Wait(4, until=lambda: not w.get_visible())
+    d2 = Document.open(form)
+    check([d2.field_value(f) for f in d2.fields(0) if f.name == "nom"] == ["Ulysse"], "champ enregistré à la fermeture")
+    # ouvert par un lien symbolique
+    book, link = os.path.join(base, "livre.pdf"), os.path.join(base, "lien.pdf")
+    samples.make_book(book, pages=3)
+    os.symlink(book, link)
+    w = app.open_path(link, new_window=True)
+    yield Wait(5, until=lambda: w.document is not None)
+    an = w.annotator
+    an.add_shape(0, "square", (50.0, 50.0, 40.0, 40.0))
+    w.save()
+    w.save()
+    yield Wait(4, until=lambda: not w._saving)
+    yield Wait(0.3)
+    check(not w.document.dirty and os.path.islink(link), "ouvert par un lien : enregistré, plus « modifié »")
+    # réécrit par un autre programme pendant qu'on annote
+    an.add_shape(1, "square", (50.0, 50.0, 40.0, 40.0))
+    samples.make_book(book, pages=5)
+    yield Wait(1.2)
+    w.save()
+    yield Wait(0.5)
+    check(bool(dialogs()) and Document.open(book).n_pages == 5, "changé sur le disque : question, rien d'écrasé")
+    for d in dialogs():
+        d.response("cancel")
+        d.close()
+    yield Wait(0.4)
+    w.activate_action("win.reload", None)
+    yield Wait(0.5)
+    check(bool(dialogs()) and w.document.dirty, "Ctrl+R avec des annotations : question d'abord")
+    for d in dialogs():
+        d.response("reload")
+        d.close()
+    yield Wait(4, until=lambda: w.document.n_pages == 5)
+    check(w.document.n_pages == 5 and not w.document.dirty, "« Recharger » : relu")
+    # raccourcis dans le commentaire d'une note (Gtk.TextView)
+    an.add_note(0, 200.0, 200.0)
+    yield Wait(0.5)
+    ctrl = Gdk.ModifierType.CONTROL_MASK
+    check(isinstance(w.get_focus(), Gtk.TextView) and w._on_capture_key(None, Gdk.KEY_z, 0, ctrl)
+          and len(w.document.annots(0)) == 1, "Ctrl+Z dans le commentaire : rendu au texte, la note reste")
+    an.close_popover()
+    w.document.dirty = False
+    # noms avec « & »
+    from calypso.ui import tools as tool_ui
+    row = tool_ui._MergeRow(type("D", (), {"refresh": lambda s: None})(), BOOK)
+    check(row.get_title() == "Le chant & la nymphe.pdf" and not row.get_use_markup(), "« & » dans un nom : ligne lisible")
+    w.close()
+    yield Wait(0.4)
+
+
+@step
 def fenetres_annexes(win):
     win.activate_action("win.properties", None)
     yield Wait(0.4)

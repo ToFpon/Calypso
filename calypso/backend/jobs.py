@@ -31,7 +31,7 @@ def quote_cmd(argv: list) -> str:
     out = []
     for a in argv:
         a = str(a)
-        if a.startswith(("--password=", "-sPDFPassword=")):
+        if a.startswith(("--password=", "--user-password=", "--owner-password=", "-sPDFPassword=")):
             a = a.split("=", 1)[0] + "=••••"
         out.append(a if a and all(c.isalnum() or c in "-_./=:,+" for c in a) else "'" + a.replace("'", "'\\''") + "'")
     return " ".join(out)
