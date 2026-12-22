@@ -423,9 +423,9 @@ class ToolsTest(unittest.TestCase):
         with self.assertRaises(PasswordNeeded):
             Document.open(out)
         self.assertEqual(Document.open(out, "sésame").n_pages, 5)
-        # outils sur un document protégé : copie déchiffrée privée, effacée après
+        # réorganisé : le document reste protégé (test_hunt)
         o2 = pdftools.arrange(self.job, out, [(0, 0)], os.path.join(self.tmp, "a.pdf"), password="sésame")
-        self.assertEqual(Document.open(o2).n_pages, 1)
+        self.assertEqual(Document.open(o2, "sésame").n_pages, 1)
         plain = pdftools.unprotect(self.job, out, os.path.join(self.tmp, "u.pdf"), "sésame")
         self.assertEqual(Document.open(plain).n_pages, 5)
         bits, _label = pdftools.password_strength(pdftools.generate_password(20))

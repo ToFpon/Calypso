@@ -18,12 +18,14 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from .. import APP_NAME, features  # noqa: E402
+from ..backend import pdftools  # noqa: E402
 from ..backend.document import Document, OpenError, PasswordNeeded  # noqa: E402
 from ..backend.history import history  # noqa: E402
 from ..i18n import ntr, tr  # noqa: E402
 from ..settings import settings  # noqa: E402
 from .common import AlertDialog, alert, choose_files, choose_save, open_with_default, shown, \
     show_in_folder, toast  # noqa: E402
+from .organizer import file_stamp  # noqa: E402
 from .search import Search  # noqa: E402
 from .sidebar import Sidebar  # noqa: E402
 from .view import DocView, MAX_ZOOM, MIN_ZOOM  # noqa: E402
@@ -103,6 +105,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._fs_hide = 0
         self._discard_ok = False
         self._saving = False
+        self._save_next: list = []
         self._build()
         self._actions()
         if not getattr(app, "_calypso_accels", False):
@@ -345,7 +348,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._add("edit-annot", lambda: self._ctx_annot() and self.annotator.edit(self._ctx_annot()))
         self._add("delete-annot", lambda: self._ctx_annot() and self.annotator.delete(self._ctx_annot()))
         self._add("show-folder", lambda: self.path and show_in_folder(self, self.path))
-        self._add("reload", lambda: self.reload(force=True))
+        self._add("reload", self._ask_reload)
         self._add("properties", self.show_properties)
         self._add("find", self.open_search)
         self._add("find-next", lambda: (self._ensure_search(), self.search.next()))
@@ -382,9 +385,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._add("copy-link", self._ctx_copy_link)
         self._add("save-image", self._ctx_save_image)
         self._add("copy-image", self._ctx_copy_image)
-        self._add("open-path-new", lambda p: self.get_application().open_path(p, new_window=True), "s")
-        self._add("show-path", lambda p: show_in_folder(self, p), "s")
-        self._add("forget-recent", self._forget_recent, "s")
+        self._add("open-path-new", lambda p: self.get_application().open_path(_local(p), new_window=True), "s")
+        self._add("show-path", lambda p: show_in_folder(self, _local(p)), "s")
+        self._add("forget-recent", lambda p: self._forget_recent(_local(p)), "s")
         # Échap : quitte le plein écran, puis ferme la recherche ; en capture, sinon la vue le prend
         # pour effacer sa sélection et le plein écran restait
         keys = Gtk.ShortcutController(propagation_phase=Gtk.PropagationPhase.CAPTURE)
@@ -414,7 +417,9 @@ class MainWindow(Adw.ApplicationWindow):
             if a is not None:
                 a.set_enabled(has)
         self.lookup_action("dual-cover").set_enabled(has and self.view.dual)
-        self.lookup_action("save").set_enabled(has and self.document.dirty)
+        self.lookup_action("save").set_enabled(
+            has and (self.document.dirty or self.view.editor_widget() is not None
+                    or self.annotator._popover is not None))
         self.lookup_action("undo").set_enabled(has and self.annotator.can_undo())
         self.lookup_action("redo").set_enabled(has and self.annotator.can_redo())
         self.annotate_btn.set_visible(has)
@@ -616,6 +621,24 @@ class MainWindow(Adw.ApplicationWindow):
         self._reload_timer = 0
         self.reload()
         return False
+
+    def _ask_reload(self):
+        """Ctrl+R : relire le fichier jette ce qui n'est pas enregistré — on le demande d'abord."""
+        self.commit_edits()
+        if self.document is None or not self.document.dirty:
+            self.reload(force=True)
+            return
+        alert(self, tr("Recharger le document ?"),
+              tr("Les annotations et les champs remplis seront perdus si vous n'enregistrez pas."),
+              responses=(("cancel", tr("Annuler")), ("reload", tr("Recharger"))), default="cancel",
+              destructive="reload", callback=lambda r: r == "reload" and self.reload(force=True))
+
+    def commit_edits(self):
+        """Champ ou commentaire en cours de saisie : écrit dans le document. Sans ça, fermer la fenêtre pendant
+        la saisie du premier champ perdait le texte sans rien demander."""
+        if self.document is not None:
+            self.view.close_editor(commit=True)
+            self.annotator.close_popover(commit=True)
 
     def reload(self, force: bool = False):
         if self.path is None or self.document is None:
@@ -831,11 +854,14 @@ class MainWindow(Adw.ApplicationWindow):
 
         def save(dst):
             if not dst.lower().endswith(".png"):
-                dst += ".png"
+                dst = pdftools.with_ext(dst, ".png")
             try:
-                tmp = dst + ".calypso-tmp"
-                surface.write_to_png(tmp)
-                os.replace(tmp, dst)
+                tmp = pdftools._tmp_near(dst, ".png")
+                try:
+                    surface.write_to_png(tmp)
+                    pdftools.replace_into(tmp, dst)
+                finally:
+                    pdftools._cleanup(tmp)
                 toast(self, tr("Image enregistrée"))
             except Exception as e:
                 alert(self, tr("Impossible d'enregistrer l'image"), shown(str(e)))
@@ -871,8 +897,29 @@ class MainWindow(Adw.ApplicationWindow):
         puis remplacement d'un coup). Fichier en lecture seule : « Enregistrer sous… »."""
         if self.document is None or self.path is None:
             return
+        self.commit_edits()
+        if self._saving:                    # Ctrl+S pendant une écriture : une seule à la fois
+            self._save_next.append(then)
+            return
+        if not self.document.dirty:
+            if then is not None:
+                then()
+            return
         if not os.access(self.path, os.W_OK) or not os.access(os.path.dirname(os.path.abspath(self.path)), os.W_OK):
             self.save_as(then)
+            return
+        if self._stamp is not None and file_stamp(self.path) != self._stamp:
+            # réécrit par un autre programme depuis l'ouverture (jamais relu tout seul avec des
+            # annotations en cours) : enregistrer effacerait cette version-là
+            path = self.path
+            alert(self, tr("Le document a changé sur le disque"),
+                  tr("« {0} » a été modifié par un autre programme depuis son ouverture. Le remplacer effacerait "
+                     "ces modifications.").format(shown(os.path.basename(path))),
+                  responses=(("cancel", tr("Annuler")), ("replace", tr("Remplacer")),
+                             ("save-as", tr("Enregistrer sous…"))), default="save-as", destructive="replace",
+                  suggested="save-as",
+                  callback=lambda r: self.save_as(then) if r == "save-as" else
+                  self._write(path, then) if r == "replace" else None)
             return
         self._write(self.path, then)
 
@@ -881,20 +928,19 @@ class MainWindow(Adw.ApplicationWindow):
             return
 
         def chosen(dst):
-            if not dst.lower().endswith(".pdf"):
-                dst += ".pdf"
-            self._write(dst, then)
+            self._write(pdftools.with_ext(dst), then)
         choose_save(self, tr("Enregistrer sous"), self.path or "document.pdf", chosen)
 
     def _write(self, dst: str, then=None):
         doc = self.document
-        self.view.close_editor(commit=True)
-        self.annotator.close_popover(commit=True)
+        self.commit_edits()
         self._saving = True
+        rev = 0
 
         def work():
+            nonlocal rev
             try:
-                doc.save(dst)
+                rev = doc.save(dst)
                 err = None
             except Exception as e:
                 err = getattr(e, "strerror", None) or str(e)
@@ -902,16 +948,16 @@ class MainWindow(Adw.ApplicationWindow):
 
         def done(err):
             self._saving = False
+            waiting, self._save_next = self._save_next, []
             if doc is not self.document:
                 return False
             if err:
                 alert(self, tr("Impossible d'enregistrer le document"), shown(err))
                 return False
-            if os.path.abspath(dst) != os.path.abspath(self.path):
+            if os.path.realpath(dst) != os.path.realpath(self.path):
                 # enregistré ailleurs : la fenêtre suit le nouveau fichier
                 self.path = dst
-                doc.path = dst
-                doc.dirty = False
+                doc.saved_as(dst, rev)
                 self._watch(dst)
                 self.title_widget.set_subtitle("")
             try:
@@ -924,6 +970,8 @@ class MainWindow(Adw.ApplicationWindow):
             toast(self, tr("Document enregistré"))
             if then is not None:
                 then()
+            for again in waiting:
+                self.save(again)
             return False
         threading.Thread(target=work, name="calypso-save", daemon=True).start()
 
@@ -936,6 +984,7 @@ class MainWindow(Adw.ApplicationWindow):
         """Les outils travaillent sur le FICHIER : annotations et champs d'abord enregistrés."""
         if self.document is None:
             return
+        self.commit_edits()
         if not self.document.dirty:
             then()
             return
@@ -967,16 +1016,23 @@ class MainWindow(Adw.ApplicationWindow):
         state = self.view.get_state()
         self.open_document(self.path, password=password or None, state=state)
         if backup:
-            path, old_pw = self.path, self.password
+            path, old_pw, stamp = self.path, self.password, file_stamp(self.path)
 
             def undo():
                 from ..backend.pdftools import replace_into
                 import shutil
-                tmp = os.path.join(os.path.dirname(path), "." + os.path.basename(path) + ".calypso-undo")
+                self.commit_edits()
+                if file_stamp(path) != stamp or self.document.dirty:
+                    alert(self, tr("Impossible de rétablir l'original"),
+                          tr("Le document a été modifié depuis : ces modifications seraient perdues."))
+                    return
+                tmp = ""
                 try:
+                    tmp = pdftools._tmp_near(path)
                     shutil.copy2(backup, tmp)
                     replace_into(tmp, path)
                 except OSError as e:
+                    pdftools._cleanup(tmp)
                     alert(self, tr("Impossible de rétablir l'original"), shown(e.strerror or str(e)))
                     return
                 self.open_document(path, password=old_pw or None, state=self.view.get_state())
@@ -1078,11 +1134,9 @@ class MainWindow(Adw.ApplicationWindow):
         if not boxes:
             return
         src, pw = self.path, self.password
-        from ..backend import pdftools
 
         def chosen(dst):
-            if not dst.lower().endswith(".pdf"):
-                dst += ".pdf"
+            dst = pdftools.with_ext(dst)
             self._end_redact()
             from .progress import run_job
             run_job(self, tr("Caviardage"), lambda j: pdftools.redact(j, src, boxes, dst, password=pw),
@@ -1186,7 +1240,9 @@ class MainWindow(Adw.ApplicationWindow):
     # ======================================================================================
     def _text_focus(self):
         w = self.get_focus()
-        return w if isinstance(w, Gtk.Text) else None
+        # Gtk.TextView : commentaire d'une annotation, champ sur plusieurs lignes (Ctrl+Z y retirait la note,
+        # Ctrl+A choisissait tout le document)
+        return w if isinstance(w, (Gtk.Text, Gtk.TextView)) else None
 
     def _on_capture_key(self, _c, keyval, _code, state):
         if state & (Gdk.ModifierType.ALT_MASK | Gdk.ModifierType.SUPER_MASK):
@@ -1237,6 +1293,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.toolbar.set_reveal_top_bars(False)
 
     def _on_close_request(self, *_):
+        self.commit_edits()
         if self.document is not None and self.document.dirty and not self._discard_ok:
             self._ask_save_before_close()
             return True
@@ -1281,6 +1338,10 @@ class MainWindow(Adw.ApplicationWindow):
             self._monitor = None
         self.search.stop()
         self.view.teardown()
+
+
+def _local(path: str) -> str:
+    return Gio.File.new_for_uri(path).get_path() if path.startswith("file://") else path
 
 
 def _launched(launcher, res):

@@ -36,6 +36,15 @@ def qpdf() -> Optional[str]:
     return shutil.which("qpdf")
 
 
+def with_ext(dst: str, ext: str = ".pdf") -> str:
+    """Extension oubliée dans « Enregistrer sous » : ajoutée. La boîte n'a alors pas demandé s'il fallait
+    remplacer « rapport.pdf » : un nom libre."""
+    if dst.lower().endswith(ext):
+        return dst
+    folder, name = os.path.split(dst + ext)
+    return os.path.join(folder, unique_name(folder, name))
+
+
 def is_pdf(path: str) -> bool:
     try:
         with open(path, "rb") as fh:
@@ -154,7 +163,11 @@ def replace_into(tmp: str, dst: str):
     if os.path.islink(dst):
         dst = os.path.realpath(dst)
     _mode_like(tmp, dst)
-    _sync(tmp)
+    fd = os.open(tmp, os.O_RDONLY)
+    try:
+        os.fsync(fd)                      # erreur du disque : l'original n'est pas remplacé
+    finally:
+        os.close(fd)
     os.replace(tmp, dst)
     _sync(os.path.dirname(os.path.abspath(dst)))
 
@@ -280,16 +293,23 @@ def to_qpdf_ranges(indices: list[int]) -> str:
     return ",".join(parts)
 
 
-def arrange(job: Job, src: str, order: list, dst: str, password: str = "", replace: bool = False) -> str:
+def arrange(job: Job, src: str, order: list, dst: str, password: str = "", replace: bool = False,
+            whole: bool = True) -> str:
     """Nouveau document fait des pages `order` = [(indice de page, rotation ajoutée)], dans cet ordre
-    (pages répétées possibles, pages absentes supprimées). Une seule commande qpdf."""
+    (pages répétées possibles, pages absentes supprimées). Une seule commande qpdf. `whole` : c'est toujours
+    le même document — sommaire, titre et mot de passe gardés (avec « --empty », « Organiser » rendait un PDF
+    protégé lisible par tous, sans rien dire) ; sinon un extrait : les pages seules."""
     _need_qpdf()
     if not order:
         raise ToolError(tr("Impossible de supprimer toutes les pages"))
     tmp = _tmp_near(dst)
     try:
-        with plain(job, src, password) as path:
-            argv = [qpdf(), "--empty", "--pages", path, ",".join(str(i + 1) for i, _r in order), "--"]
+        with (contextlib.nullcontext(src) if whole else plain(job, src, password)) as path:
+            pages = ",".join(str(i + 1) for i, _r in order)
+            if whole:
+                argv = [qpdf()] + ([f"--password={password}"] if password else []) + [path, "--pages", ".", pages, "--"]
+            else:
+                argv = [qpdf(), "--empty", "--pages", path, pages, "--"]
             for angle in (90, 180, 270):
                 pages = [k + 1 for k, (_i, r) in enumerate(order) if r % 360 == angle]
                 if pages:
@@ -316,7 +336,7 @@ def split_pages(job: Job, src: str, out_dir: str, every: int = 1, password: str 
             name = f"{base}-{start + 1:0{width}d}" + (f"-{end:0{width}d}" if end - start > 1 else "") + ".pdf"
             dst = os.path.join(out_dir, name)
             job.progress(start / max(n, 1), name)
-            out.append(arrange(job, path, [(i, 0) for i in range(start, end)], dst))
+            out.append(arrange(job, path, [(i, 0) for i in range(start, end)], dst, whole=False))
     return out
 
 
@@ -554,7 +574,8 @@ def protect(job: Job, src: str, dst: str, user_pw: str, owner_pw: str = "", allo
     tmp = _tmp_near(dst)
     try:
         with plain(job, src, password) as path:
-            argv = [qpdf(), "--encrypt", user_pw, owner_pw, "256",
+            # « --user-password= » : donné tel quel, un mot de passe qui commence par « - » était pris pour une option
+            argv = [qpdf(), "--encrypt", f"--user-password={user_pw}", f"--owner-password={owner_pw}", "--bits=256",
                     f"--print={'full' if allow_print else 'none'}",
                     f"--extract={'y' if allow_copy else 'n'}",
                     f"--modify={'all' if allow_modify else 'none'}", "--", path, tmp]

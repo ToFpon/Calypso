@@ -165,15 +165,15 @@ class SignDialog:
     def _go(self, *_):
         w = self.window
         cert = self.certs[self.cert.get_selected()]
-        dst = self.out.get_text().strip()
-        if not dst.lower().endswith(".pdf"):
-            dst += ".pdf"
+        from .tools import _out
+        dst = _out(self.out)
         if os.path.lexists(dst):
             dst = os.path.join(os.path.dirname(dst), pdftools.unique_name(os.path.dirname(dst), os.path.basename(dst)))
         self.dialog.close()
 
         def done(err):
             if err:
+                pdftools._cleanup(dst)          # copie entamée, non signée (nom libre : elle est à nous)
                 low = err.lower()
                 if "password" in low or "pin" in low:
                     err = tr("Mot de passe de la clé incorrect ou manquant.") + "\n" + err

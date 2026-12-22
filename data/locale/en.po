@@ -24,15 +24,15 @@ msgstr "PAGE"
 msgid "Ouvrir une nouvelle fenêtre"
 msgstr "Open a new window"
 
-#: calypso/app.py:162
+#: calypso/app.py:165
 msgid "Inspiré de"
 msgstr "Inspired by"
 
-#: calypso/app.py:163
+#: calypso/app.py:166
 msgid "Moteurs"
 msgstr "Engines"
 
-#: calypso/app.py:157
+#: calypso/app.py:160
 msgid ""
 "Une visionneuse de documents PDF pour GNOME, avec les outils pour les "
 "modifier."
@@ -70,115 +70,115 @@ msgstr "Print (300 dpi)"
 msgid "Prépresse (couleurs préservées)"
 msgstr "Prepress (colors preserved)"
 
-#: calypso/backend/pdftools.py:606
+#: calypso/backend/pdftools.py:627
 msgid "Faible"
 msgstr "Weak"
 
-#: calypso/backend/pdftools.py:49
+#: calypso/backend/pdftools.py:58
 msgid "qpdf est introuvable (sudo apt install qpdf)"
 msgstr "qpdf is missing (sudo apt install qpdf)"
 
-#: calypso/backend/pdftools.py:91
+#: calypso/backend/pdftools.py:100
 msgid "Le PDF produit est vide ou incomplet"
-msgstr"The resulting PDF is empty or incomplete"
+msgstr "The resulting PDF is empty or incomplete"
 
-#: calypso/backend/pdftools.py:288
+#: calypso/backend/pdftools.py:304
 msgid "Impossible de supprimer toutes les pages"
 msgstr "Cannot delete every page"
 
-#: calypso/backend/pdftools.py:339
+#: calypso/backend/pdftools.py:359
 msgid "Ghostscript est introuvable (sudo apt install ghostscript)"
 msgstr "Ghostscript is missing (sudo apt install ghostscript)"
 
-#: calypso/backend/pdftools.py:372
+#: calypso/backend/pdftools.py:392
 msgid "Aucun fichier à fusionner"
 msgstr "No files to merge"
 
-#: calypso/backend/pdftools.py:503
+#: calypso/backend/pdftools.py:523
 msgid "Indiquez un texte ou une image"
 msgstr "Enter a text or choose an image"
 
-#: calypso/backend/pdftools.py:550
+#: calypso/backend/pdftools.py:570
 msgid "Indiquez un mot de passe"
 msgstr "Enter a password"
 
-#: calypso/backend/pdftools.py:595 calypso/ui/signatures.py:131
+#: calypso/backend/pdftools.py:616 calypso/ui/signatures.py:131
 msgid "Aucun"
 msgstr "None"
 
-#: calypso/backend/pdftools.py:606
+#: calypso/backend/pdftools.py:627
 msgid "Moyen"
 msgstr "Fair"
 
-#: calypso/backend/pdftools.py:624
+#: calypso/backend/pdftools.py:645
 msgid "Aucune zone à caviarder"
 msgstr "No area to redact"
 
-#: calypso/backend/pdftools.py:514
+#: calypso/backend/pdftools.py:534
 msgid "Dessin du filigrane…"
 msgstr "Drawing the watermark…"
 
-#: calypso/backend/pdftools.py:532
+#: calypso/backend/pdftools.py:552
 msgid "Aplatissement"
 msgstr "Flattening"
 
-#: calypso/backend/pdftools.py:561
+#: calypso/backend/pdftools.py:582
 msgid "Chiffrement…"
 msgstr "Encrypting…"
 
-#: calypso/backend/pdftools.py:606
+#: calypso/backend/pdftools.py:627
 msgid "Fort"
 msgstr "Strong"
 
-#: calypso/backend/pdftools.py:606
+#: calypso/backend/pdftools.py:627
 msgid "Très fort"
 msgstr "Very strong"
 
-#: calypso/backend/pdftools.py:668
+#: calypso/backend/pdftools.py:689
 msgid "Assemblage…"
 msgstr "Assembling…"
 
-#: calypso/backend/pdftools.py:530
+#: calypso/backend/pdftools.py:550
 msgid "L'aplatissement demande Ghostscript (sudo apt install ghostscript)"
 msgstr "Flattening needs Ghostscript (sudo apt install ghostscript)"
 
-#: calypso/backend/pdftools.py:215
+#: calypso/backend/pdftools.py:228
 msgid "code {0}"
 msgstr "code {0}"
 
-#: calypso/backend/pdftools.py:236
+#: calypso/backend/pdftools.py:249
 msgid "tout"
 msgstr "all"
 
-#: calypso/backend/pdftools.py:251
+#: calypso/backend/pdftools.py:264
 msgid "Page {0} hors du document ({1} pages)"
 msgstr "Page {0} is outside the document ({1} pages)"
 
-#: calypso/backend/pdftools.py:298
+#: calypso/backend/pdftools.py:318
 msgid "Mise en place de {0} pages…"
 msgstr "Arranging {0} pages…"
 
-#: calypso/backend/pdftools.py:388
+#: calypso/backend/pdftools.py:408
 msgid "Fusion de {0} fichiers…"
 msgstr "Merging {0} files…"
 
-#: calypso/backend/pdftools.py:525
+#: calypso/backend/pdftools.py:545
 msgid "Application sur {0} pages…"
 msgstr "Applying to {0} pages…"
 
-#: calypso/backend/pdftools.py:206
+#: calypso/backend/pdftools.py:219
 msgid "page {0} sur {1}"
 msgstr "page {0} of {1}"
 
-#: calypso/backend/pdftools.py:249
+#: calypso/backend/pdftools.py:262
 msgid "« {0} » n'est pas un numéro de page"
 msgstr "“{0}” is not a page number"
 
-#: calypso/backend/pdftools.py:634 calypso/ui/sidebar.py:323
+#: calypso/backend/pdftools.py:655 calypso/ui/sidebar.py:323
 msgid "Page {0}"
 msgstr "Page {0}"
 
-#: calypso/backend/pdftools.py:385
+#: calypso/backend/pdftools.py:405
 msgid "{0} : aucune page choisie"
 msgstr "{0}: no page chosen"
 
@@ -261,7 +261,7 @@ msgstr "Yellow"
 msgid "Vert"
 msgstr "Green"
 
-#: calypso/ui/annotations.py:23 calypso/ui/tools.py:263
+#: calypso/ui/annotations.py:23 calypso/ui/tools.py:270
 msgid "Bleu"
 msgstr "Blue"
 
@@ -273,7 +273,7 @@ msgstr "Pink"
 msgid "Orange"
 msgstr "Orange"
 
-#: calypso/ui/annotations.py:24 calypso/ui/tools.py:263
+#: calypso/ui/annotations.py:24 calypso/ui/tools.py:270
 msgid "Rouge"
 msgstr "Red"
 
@@ -285,15 +285,15 @@ msgstr "Select"
 msgid "Note"
 msgstr "Note"
 
-#: calypso/ui/annotations.py:28 calypso/ui/window.py:790
+#: calypso/ui/annotations.py:28 calypso/ui/window.py:813
 msgid "Surligner"
 msgstr "Highlight"
 
-#: calypso/ui/annotations.py:29 calypso/ui/window.py:790
+#: calypso/ui/annotations.py:29 calypso/ui/window.py:813
 msgid "Souligner"
 msgstr "Underline"
 
-#: calypso/ui/annotations.py:30 calypso/ui/window.py:791
+#: calypso/ui/annotations.py:30 calypso/ui/window.py:814
 msgid "Barrer"
 msgstr "Strike Out"
 
@@ -334,7 +334,7 @@ msgid "Trait"
 msgstr "Line"
 
 #: calypso/ui/annotations.py:39 calypso/ui/signatures.py:142
-#: calypso/ui/tools.py:280 calypso/ui/tools.py:282
+#: calypso/ui/tools.py:287 calypso/ui/tools.py:289
 msgid "Texte"
 msgstr "Text"
 
@@ -358,129 +358,133 @@ msgstr "Polyline"
 msgid "Pièce jointe"
 msgstr "Attachment"
 
-#: calypso/ui/annotations.py:371
+#: calypso/ui/annotations.py:375
 msgid "Commentaire"
 msgstr "Comment"
 
-#: calypso/ui/annotations.py:378
+#: calypso/ui/annotations.py:382
 msgid "Supprimer"
 msgstr "Delete"
 
-#: calypso/ui/common.py:366
+#: calypso/ui/common.py:367
 msgid "Parcourir…"
 msgstr "Browse…"
 
-#: calypso/ui/common.py:378 calypso/ui/organizer.py:45
+#: calypso/ui/common.py:379 calypso/ui/organizer.py:67
 #: calypso/ui/progress.py:28 calypso/ui/signatures.py:81
 msgid "Annuler"
 msgstr "Cancel"
 
-#: calypso/ui/organizer.py:50 calypso/ui/window.py:233
+#: calypso/ui/organizer.py:72 calypso/ui/window.py:236 calypso/ui/window.py:919
 msgid "Enregistrer sous…"
 msgstr "Save As…"
 
-#: calypso/ui/organizer.py:301 calypso/ui/organizer.py:315
+#: calypso/ui/organizer.py:326 calypso/ui/organizer.py:339
 msgid "Réorganisation des pages"
 msgstr "Rearranging pages"
 
-#: calypso/ui/organizer.py:319 calypso/ui/shortcuts.py:21
-#: calypso/ui/signatures.py:151 calypso/ui/tools.py:77
+#: calypso/ui/organizer.py:343 calypso/ui/shortcuts.py:21
+#: calypso/ui/signatures.py:151 calypso/ui/tools.py:82
 msgid "Enregistrer sous"
 msgstr "Save As"
 
-#: calypso/ui/organizer.py:333
+#: calypso/ui/organizer.py:356
 msgid "Extraire la sélection"
 msgstr "Extract the Selection"
 
-#: calypso/ui/organizer.py:345
+#: calypso/ui/organizer.py:368
 msgid "Dossier où poser les pages"
 msgstr "Folder for the pages"
 
-#: calypso/ui/organizer.py:31
+#: calypso/ui/organizer.py:52
 msgid "Organiser les pages"
 msgstr "Organize Pages"
 
-#: calypso/ui/organizer.py:48 calypso/ui/tools.py:466
+#: calypso/ui/organizer.py:70 calypso/ui/tools.py:473
 msgid "Remplacer le document"
 msgstr "Replace the Document"
 
-#: calypso/ui/organizer.py:59 calypso/ui/window.py:245
+#: calypso/ui/organizer.py:81 calypso/ui/window.py:248
 msgid "Pivoter à gauche"
 msgstr "Rotate Left"
 
-#: calypso/ui/organizer.py:60 calypso/ui/window.py:246
+#: calypso/ui/organizer.py:82 calypso/ui/window.py:249
 msgid "Pivoter à droite"
 msgstr "Rotate Right"
 
-#: calypso/ui/organizer.py:61
+#: calypso/ui/organizer.py:83
 msgid "Dupliquer"
 msgstr "Duplicate"
 
-#: calypso/ui/organizer.py:62
+#: calypso/ui/organizer.py:84
 msgid "Supprimer (Suppr)"
 msgstr "Delete (Del)"
 
-#: calypso/ui/organizer.py:68
+#: calypso/ui/organizer.py:90
 msgid "Extraire la sélection…"
 msgstr "Extract the Selection…"
 
-#: calypso/ui/organizer.py:72
+#: calypso/ui/organizer.py:94
 msgid "Éclater en pages séparées…"
 msgstr "Split into Separate Pages…"
 
-#: calypso/ui/organizer.py:208
+#: calypso/ui/organizer.py:230
 msgid "{0} page"
 msgid_plural "{0} pages"
 msgstr[0] "{0} page"
 msgstr[1] "{0} pages"
 
-#: calypso/ui/organizer.py:319
+#: calypso/ui/organizer.py:343
 msgid "pages"
 msgstr "pages"
 
-#: calypso/ui/organizer.py:333
+#: calypso/ui/organizer.py:356
 msgid "extrait"
 msgstr "extract"
 
-#: calypso/ui/organizer.py:349
+#: calypso/ui/organizer.py:372
 msgid "Abandonner les changements ?"
 msgstr "Discard the changes?"
 
-#: calypso/ui/organizer.py:350
+#: calypso/ui/organizer.py:373
 msgid "L'ordre et la rotation des pages ne seront pas appliqués."
 msgstr "The page order and rotation will not be applied."
 
-#: calypso/ui/organizer.py:351
+#: calypso/ui/organizer.py:374
 msgid "Continuer"
 msgstr "Keep Editing"
 
-#: calypso/ui/organizer.py:352
+#: calypso/ui/organizer.py:375
 msgid "Abandonner"
 msgstr "Discard"
 
-#: calypso/ui/organizer.py:302 calypso/ui/organizer.py:317
+#: calypso/ui/organizer.py:320
+msgid "Le document a changé sur le disque entre-temps : rien n'a été modifié."
+msgstr "The document changed on disk in the meantime: nothing was modified."
+
+#: calypso/ui/organizer.py:327 calypso/ui/organizer.py:341
 msgid "Pages réorganisées"
 msgstr "Pages rearranged"
 
-#: calypso/ui/organizer.py:210
+#: calypso/ui/organizer.py:232
 msgid "{0} choisie"
 msgid_plural "{0} choisies"
 msgstr[0] "{0} selected"
 msgstr[1] "{0} selected"
 
-#: calypso/ui/organizer.py:331
+#: calypso/ui/organizer.py:354
 msgid "Extraction de {0} pages"
 msgstr "Extracting {0} pages"
 
-#: calypso/ui/organizer.py:340
+#: calypso/ui/organizer.py:363
 msgid "Éclatement de {0}"
 msgstr "Splitting {0}"
 
-#: calypso/ui/organizer.py:113
+#: calypso/ui/organizer.py:135
 msgid "page {0}"
 msgstr "page {0}"
 
-#: calypso/ui/organizer.py:343
+#: calypso/ui/organizer.py:366
 msgid "{0} fichier créé"
 msgid_plural "{0} fichiers créés"
 msgstr[0] "{0} file created"
@@ -490,7 +494,7 @@ msgstr[1] "{0} files created"
 msgid "Style"
 msgstr "Style"
 
-#: calypso/ui/preferences.py:61 calypso/ui/window.py:252
+#: calypso/ui/preferences.py:61 calypso/ui/window.py:255
 msgid "Préférences"
 msgstr "Preferences"
 
@@ -546,20 +550,20 @@ msgstr ""
 "Settings for a document opened for the first time; after that, each document "
 "keeps its own"
 
-#: calypso/ui/preferences.py:84 calypso/ui/window.py:156
+#: calypso/ui/preferences.py:84 calypso/ui/window.py:159
 msgid "Zoom"
 msgstr "Zoom"
 
-#: calypso/ui/preferences.py:86 calypso/ui/window.py:239
+#: calypso/ui/preferences.py:86 calypso/ui/window.py:242
 msgid "Défilement continu"
 msgstr "Continuous"
 
-#: calypso/ui/preferences.py:87 calypso/ui/window.py:240
+#: calypso/ui/preferences.py:87 calypso/ui/window.py:243
 msgid "Deux pages côte à côte"
 msgstr "Two pages side by side"
 
 #: calypso/ui/preferences.py:88 calypso/ui/shortcuts.py:49
-#: calypso/ui/window.py:242
+#: calypso/ui/window.py:245
 msgid "Mode nuit"
 msgstr "Night mode"
 
@@ -585,11 +589,11 @@ msgid ""
 "Calypso"
 msgstr "Each feature turns on or off right away, without restarting Calypso"
 
-#: calypso/ui/preferences.py:84 calypso/ui/window.py:282
+#: calypso/ui/preferences.py:84 calypso/ui/window.py:285
 msgid "Ajuster à la largeur"
 msgstr "Fit width"
 
-#: calypso/ui/preferences.py:84 calypso/ui/window.py:283
+#: calypso/ui/preferences.py:84 calypso/ui/window.py:286
 msgid "Ajuster à la page"
 msgstr "Fit page"
 
@@ -601,7 +605,7 @@ msgstr "{0} is not installed (running from the source code)"
 msgid "Vide : le nom de la session ({0})"
 msgstr "Empty: the session name ({0})"
 
-#: calypso/ui/presentation.py:58 calypso/ui/window.py:248
+#: calypso/ui/presentation.py:58 calypso/ui/window.py:251
 msgid "Présentation"
 msgstr "Presentation"
 
@@ -626,7 +630,7 @@ msgid "Tabloïd"
 msgstr "Tabloid"
 
 #: calypso/ui/properties.py:49 calypso/ui/shortcuts.py:25
-#: calypso/ui/window.py:251
+#: calypso/ui/window.py:254
 msgid "Propriétés du document"
 msgstr "Document Properties"
 
@@ -768,16 +772,16 @@ msgstr "Search and text"
 msgid "Affichage"
 msgstr "View"
 
-#: calypso/ui/shortcuts.py:18 calypso/ui/welcome.py:29 calypso/ui/window.py:443
+#: calypso/ui/shortcuts.py:18 calypso/ui/welcome.py:29 calypso/ui/window.py:448
 msgid "Ouvrir un document"
 msgstr "Open a Document"
 
-#: calypso/ui/shortcuts.py:19 calypso/ui/window.py:231
+#: calypso/ui/shortcuts.py:19 calypso/ui/window.py:234
 msgid "Nouvelle fenêtre"
 msgstr "New Window"
 
-#: calypso/ui/shortcuts.py:20 calypso/ui/window.py:232
-#: calypso/ui/window.py:1258 calypso/ui/window.py:1142
+#: calypso/ui/shortcuts.py:20 calypso/ui/window.py:235
+#: calypso/ui/window.py:1315 calypso/ui/window.py:1196
 msgid "Enregistrer"
 msgstr "Save"
 
@@ -785,7 +789,7 @@ msgstr "Save"
 msgid "Annuler / rétablir (annotations, formulaires)"
 msgstr "Undo / redo (annotations, forms)"
 
-#: calypso/ui/shortcuts.py:23 calypso/ui/window.py:235
+#: calypso/ui/shortcuts.py:23 calypso/ui/window.py:238 calypso/ui/window.py:633
 msgid "Recharger"
 msgstr "Reload"
 
@@ -837,7 +841,7 @@ msgstr "Next / previous result"
 msgid "Copier le texte sélectionné"
 msgstr "Copy the selected text"
 
-#: calypso/ui/shortcuts.py:41 calypso/ui/window.py:799
+#: calypso/ui/shortcuts.py:41 calypso/ui/window.py:822
 msgid "Tout sélectionner"
 msgstr "Select All"
 
@@ -865,7 +869,7 @@ msgstr "Rotate left / right"
 msgid "Panneau latéral"
 msgstr "Sidebar"
 
-#: calypso/ui/shortcuts.py:51 calypso/ui/window.py:247
+#: calypso/ui/shortcuts.py:51 calypso/ui/window.py:250
 msgid "Plein écran"
 msgstr "Fullscreen"
 
@@ -873,7 +877,7 @@ msgstr "Fullscreen"
 msgid "Présentation (Échap pour sortir)"
 msgstr "Presentation (Esc to leave)"
 
-#: calypso/ui/shortcuts.py:53 calypso/ui/window.py:253
+#: calypso/ui/shortcuts.py:53 calypso/ui/window.py:256
 msgid "Raccourcis clavier"
 msgstr "Keyboard Shortcuts"
 
@@ -960,7 +964,7 @@ msgstr ""
 "installed in Firefox are used too."
 
 #: calypso/ui/signatures.py:114 calypso/ui/signatures.py:133
-#: calypso/ui/window.py:271
+#: calypso/ui/window.py:274
 msgid "Importer un certificat…"
 msgstr "Import a Certificate…"
 
@@ -1004,8 +1008,8 @@ msgstr "Reason (optional)"
 msgid "Lieu (facultatif)"
 msgstr "Location (optional)"
 
-#: calypso/ui/signatures.py:149 calypso/ui/tools.py:166 calypso/ui/tools.py:331
-#: calypso/ui/tools.py:465
+#: calypso/ui/signatures.py:149 calypso/ui/tools.py:173 calypso/ui/tools.py:338
+#: calypso/ui/tools.py:472
 msgid "Résultat"
 msgstr "Result"
 
@@ -1053,254 +1057,254 @@ msgstr "Key password incorrect or missing."
 msgid "signé par {0}"
 msgstr "signed by {0}"
 
-#: calypso/ui/tools.py:261
+#: calypso/ui/tools.py:268
 msgid "Centre"
 msgstr "Center"
 
-#: calypso/ui/tools.py:261
+#: calypso/ui/tools.py:268
 msgid "Mosaïque (répété)"
 msgstr "Tiled (repeated)"
 
-#: calypso/ui/tools.py:261
+#: calypso/ui/tools.py:268
 msgid "En haut à gauche"
 msgstr "Top left"
 
-#: calypso/ui/tools.py:261
+#: calypso/ui/tools.py:268
 msgid "En haut à droite"
 msgstr "Top right"
 
-#: calypso/ui/tools.py:262
+#: calypso/ui/tools.py:269
 msgid "En bas à gauche"
 msgstr "Bottom left"
 
-#: calypso/ui/tools.py:262
+#: calypso/ui/tools.py:269
 msgid "En bas à droite"
 msgstr "Bottom right"
 
-#: calypso/ui/tools.py:262
+#: calypso/ui/tools.py:269
 msgid "En haut"
 msgstr "Top"
 
-#: calypso/ui/tools.py:262
+#: calypso/ui/tools.py:269
 msgid "En bas"
 msgstr "Bottom"
 
-#: calypso/ui/tools.py:26 calypso/ui/window.py:32
+#: calypso/ui/tools.py:26 calypso/ui/window.py:34
 msgid "Documents PDF"
 msgstr "PDF documents"
 
-#: calypso/ui/tools.py:263
+#: calypso/ui/tools.py:270
 msgid "Gris"
 msgstr "Gray"
 
-#: calypso/ui/tools.py:264
+#: calypso/ui/tools.py:271
 msgid "Noir"
 msgstr "Black"
 
-#: calypso/ui/tools.py:518
+#: calypso/ui/tools.py:525
 msgid "Retirer le mot de passe ?"
 msgstr "Remove the password?"
 
-#: calypso/ui/tools.py:519
+#: calypso/ui/tools.py:526
 msgid "Le document pourra être ouvert par n'importe qui, sans mot de passe."
 msgstr "Anyone will be able to open the document, without a password."
 
-#: calypso/ui/tools.py:521
+#: calypso/ui/tools.py:528
 msgid "Créer une copie"
 msgstr "Create a Copy"
 
-#: calypso/ui/tools.py:522
+#: calypso/ui/tools.py:529
 msgid "Retirer du document"
 msgstr "Remove from the Document"
 
-#: calypso/ui/tools.py:65
+#: calypso/ui/tools.py:68
 msgid "Compresser le PDF"
 msgstr "Compress the PDF"
 
-#: calypso/ui/tools.py:65
+#: calypso/ui/tools.py:68
 msgid "Compresser"
 msgstr "Compress"
 
-#: calypso/ui/tools.py:73
+#: calypso/ui/tools.py:78
 msgid "Qualité"
 msgstr "Quality"
 
-#: calypso/ui/tools.py:146
+#: calypso/ui/tools.py:153
 msgid "illisible"
 msgstr "unreadable"
 
-#: calypso/ui/tools.py:156
+#: calypso/ui/tools.py:163
 msgid "Fusionner des PDF"
 msgstr "Merge PDFs"
 
-#: calypso/ui/tools.py:156
+#: calypso/ui/tools.py:163
 msgid "Fusionner"
 msgstr "Merge"
 
-#: calypso/ui/tools.py:202
+#: calypso/ui/tools.py:209
 msgid "Ajouter des PDF"
 msgstr "Add PDFs"
 
-#: calypso/ui/tools.py:271 calypso/ui/tools.py:279
+#: calypso/ui/tools.py:278 calypso/ui/tools.py:286
 msgid "Filigrane"
 msgstr "Watermark"
 
-#: calypso/ui/tools.py:271
+#: calypso/ui/tools.py:278
 msgid "Appliquer"
 msgstr "Apply"
 
-#: calypso/ui/tools.py:280
+#: calypso/ui/tools.py:287
 msgid "Type"
 msgstr "Type"
 
-#: calypso/ui/tools.py:284
+#: calypso/ui/tools.py:291
 msgid "Image (PNG, JPEG, SVG…)"
 msgstr "Image (PNG, JPEG, SVG…)"
 
-#: calypso/ui/tools.py:297 calypso/ui/tools.py:370
+#: calypso/ui/tools.py:304 calypso/ui/tools.py:377
 msgid "Taille (points)"
 msgstr "Size (points)"
 
-#: calypso/ui/tools.py:300 calypso/ui/window.py:1122
+#: calypso/ui/tools.py:307 calypso/ui/window.py:1176
 msgid "Couleur"
 msgstr "Color"
 
-#: calypso/ui/tools.py:310
+#: calypso/ui/tools.py:317
 msgid "Opacité (%)"
 msgstr "Opacity (%)"
 
-#: calypso/ui/tools.py:314
+#: calypso/ui/tools.py:321
 msgid "Angle (degrés)"
 msgstr "Angle (degrees)"
 
-#: calypso/ui/tools.py:317
+#: calypso/ui/tools.py:324
 msgid "Position"
 msgstr "Position"
 
-#: calypso/ui/tools.py:327
+#: calypso/ui/tools.py:334
 msgid "Résolution de l'aplatissement (ppp)"
 msgstr "Flattening resolution (dpi)"
 
-#: calypso/ui/tools.py:437
+#: calypso/ui/tools.py:444
 msgid "Protéger par un mot de passe"
 msgstr "Protect with a Password"
 
-#: calypso/ui/tools.py:437
+#: calypso/ui/tools.py:444
 msgid "Protéger"
 msgstr "Protect"
 
-#: calypso/ui/tools.py:539
+#: calypso/ui/tools.py:546
 msgid "Retrait du mot de passe"
 msgstr "Removing the password"
 
-#: calypso/ui/tools.py:72
+#: calypso/ui/tools.py:77
 msgid "Réglages"
 msgstr "Settings"
 
-#: calypso/ui/tools.py:75
+#: calypso/ui/tools.py:80
 msgid "Convertir en niveaux de gris"
 msgstr "Convert to grayscale"
 
-#: calypso/ui/tools.py:75
+#: calypso/ui/tools.py:80
 msgid "Encore plus léger"
 msgstr "Even smaller"
 
-#: calypso/ui/tools.py:77
+#: calypso/ui/tools.py:82
 msgid "compressé"
 msgstr "compressed"
 
-#: calypso/ui/tools.py:125
+#: calypso/ui/tools.py:132
 msgid "Pages à garder, ex. 1-3, 5, 8-"
 msgstr "Pages to keep, e.g. 1-3, 5, 8-"
 
-#: calypso/ui/tools.py:128
+#: calypso/ui/tools.py:135
 msgid "Déplacer vers le haut"
 msgstr "Move Up"
 
-#: calypso/ui/tools.py:129
+#: calypso/ui/tools.py:136
 msgid "Déplacer vers le bas"
 msgstr "Move Down"
 
-#: calypso/ui/tools.py:134
+#: calypso/ui/tools.py:141
 msgid "Retirer"
 msgstr "Remove"
 
-#: calypso/ui/tools.py:148
+#: calypso/ui/tools.py:155
 msgid "aucune page"
 msgstr "no page"
 
-#: calypso/ui/tools.py:157
+#: calypso/ui/tools.py:164
 msgid "Ordre des documents"
 msgstr "Document order"
 
-#: calypso/ui/tools.py:158
+#: calypso/ui/tools.py:165
 msgid ""
 "Glissez les lignes pour changer l'ordre. Indiquez les pages à garder de "
 "chaque fichier."
 msgstr ""
 "Drag the rows to change the order. Enter the pages to keep from each file."
 
-#: calypso/ui/tools.py:160
+#: calypso/ui/tools.py:167
 msgid "Ajouter des PDF…"
 msgstr "Add PDFs…"
 
-#: calypso/ui/tools.py:168
+#: calypso/ui/tools.py:175
 msgid "fusion"
 msgstr "merged"
 
-#: calypso/ui/tools.py:197
+#: calypso/ui/tools.py:204
 msgid "Fichiers ignorés"
 msgstr "Files skipped"
 
-#: calypso/ui/tools.py:240
+#: calypso/ui/tools.py:247
 msgid "Ajoutez au moins un autre document (+)"
 msgstr "Add at least one other document (+)"
 
-#: calypso/ui/tools.py:280
+#: calypso/ui/tools.py:287
 msgid "Image"
 msgstr "Image"
 
-#: calypso/ui/tools.py:282
+#: calypso/ui/tools.py:289
 msgid "CONFIDENTIEL"
 msgstr "CONFIDENTIAL"
 
-#: calypso/ui/tools.py:293
+#: calypso/ui/tools.py:300
 msgid "Police"
 msgstr "Font"
 
-#: calypso/ui/tools.py:308
+#: calypso/ui/tools.py:315
 msgid "Disposition"
 msgstr "Layout"
 
-#: calypso/ui/tools.py:319
+#: calypso/ui/tools.py:326
 msgid "Pages (vide = toutes, ex. 1, 3-5)"
 msgstr "Pages (empty = all, e.g. 1, 3-5)"
 
-#: calypso/ui/tools.py:322
+#: calypso/ui/tools.py:329
 msgid "Sécurité"
 msgstr "Security"
 
-#: calypso/ui/tools.py:323
+#: calypso/ui/tools.py:330
 msgid "Aplatir (pages converties en images)"
 msgstr "Flatten (pages turned into images)"
 
-#: calypso/ui/tools.py:324
+#: calypso/ui/tools.py:331
 msgid "Le filigrane ne peut plus être retiré ; texte non sélectionnable"
 msgstr "The watermark can no longer be removed; text cannot be selected"
 
-#: calypso/ui/tools.py:332
+#: calypso/ui/tools.py:339
 msgid "filigrane"
 msgstr "watermark"
 
-#: calypso/ui/tools.py:370
+#: calypso/ui/tools.py:377
 msgid "Largeur (% de la page)"
 msgstr "Width (% of the page)"
 
-#: calypso/ui/tools.py:438
+#: calypso/ui/tools.py:445
 msgid "Mot de passe d'ouverture"
 msgstr "Opening password"
 
-#: calypso/ui/tools.py:439
+#: calypso/ui/tools.py:446
 msgid ""
 "Chiffrement AES-256. Sans ce mot de passe, le document ne s'ouvre plus : "
 "conservez-le en lieu sûr."
@@ -1308,118 +1312,118 @@ msgstr ""
 "AES-256 encryption. Without this password the document can no longer be "
 "opened: keep it safe."
 
-#: calypso/ui/tools.py:441 calypso/ui/window.py:506
+#: calypso/ui/tools.py:448 calypso/ui/window.py:511
 msgid "Mot de passe"
 msgstr "Password"
 
-#: calypso/ui/tools.py:442
+#: calypso/ui/tools.py:449
 msgid "Générer un mot de passe fort"
 msgstr "Generate a strong password"
 
-#: calypso/ui/tools.py:449
+#: calypso/ui/tools.py:456
 msgid "Confirmer le mot de passe"
 msgstr "Confirm the password"
 
-#: calypso/ui/tools.py:458
+#: calypso/ui/tools.py:465
 msgid "Droits une fois ouvert"
 msgstr "Permissions once opened"
 
-#: calypso/ui/tools.py:459
+#: calypso/ui/tools.py:466
 msgid "Autoriser l'impression"
 msgstr "Allow printing"
 
-#: calypso/ui/tools.py:460
+#: calypso/ui/tools.py:467
 msgid "Autoriser la copie du texte"
 msgstr "Allow copying text"
 
-#: calypso/ui/tools.py:461
+#: calypso/ui/tools.py:468
 msgid "Autoriser les modifications"
 msgstr "Allow changes"
 
-#: calypso/ui/tools.py:467
+#: calypso/ui/tools.py:474
 msgid "Sinon, une copie protégée est créée à côté"
 msgstr "Otherwise, a protected copy is created next to it"
 
-#: calypso/ui/tools.py:469
+#: calypso/ui/tools.py:476
 msgid "protégé"
 msgstr "protected"
 
-#: calypso/ui/tools.py:532
+#: calypso/ui/tools.py:539
 msgid "sans mot de passe"
 msgstr "no password"
 
-#: calypso/ui/tools.py:91
+#: calypso/ui/tools.py:96
 msgid "Rien à gagner"
 msgstr "Nothing to gain"
 
-#: calypso/ui/tools.py:97
+#: calypso/ui/tools.py:102
 msgid "Compression de {0}"
 msgstr "Compressing {0}"
 
-#: calypso/ui/tools.py:198
+#: calypso/ui/tools.py:205
 msgid ""
 "Ce ne sont pas des PDF lisibles, ou ils sont protégés par un mot de passe."
 msgstr "They are not readable PDFs, or they are protected by a password."
 
-#: calypso/ui/tools.py:250
+#: calypso/ui/tools.py:257
 msgid "Fusion de {0} PDF"
 msgstr "Merging {0} PDFs"
 
-#: calypso/ui/tools.py:285
+#: calypso/ui/tools.py:292
 msgid "Choisir une image"
 msgstr "Choose an Image"
 
-#: calypso/ui/tools.py:300
+#: calypso/ui/tools.py:307
 msgid "Personnalisée…"
 msgstr "Custom…"
 
-#: calypso/ui/tools.py:420
+#: calypso/ui/tools.py:427
 msgid "Filigrane sur {0}"
 msgstr "Watermark on {0}"
 
-#: calypso/ui/tools.py:481
+#: calypso/ui/tools.py:488
 msgid "Mot de passe généré : {0}"
 msgstr "Generated password: {0}"
 
-#: calypso/ui/tools.py:488
+#: calypso/ui/tools.py:495
 msgid "{0} — {1} bits"
 msgstr "{0} — {1} bits"
 
-#: calypso/ui/tools.py:505
+#: calypso/ui/tools.py:512
 msgid "Document protégé par un mot de passe"
 msgstr "Document protected by a password"
 
-#: calypso/ui/tools.py:508
+#: calypso/ui/tools.py:515
 msgid "Protection de {0}"
 msgstr "Protecting {0}"
 
-#: calypso/ui/tools.py:536
+#: calypso/ui/tools.py:543
 msgid "Mot de passe retiré"
 msgstr "Password removed"
 
-#: calypso/ui/tools.py:95
+#: calypso/ui/tools.py:100
 msgid "{0} → {1} (−{2} %)"
 msgstr "{0} → {1} (−{2} %)"
 
-#: calypso/ui/tools.py:124
+#: calypso/ui/tools.py:131
 msgid "toutes ({0} p.)"
 msgstr "all ({0} p.)"
 
-#: calypso/ui/tools.py:242
+#: calypso/ui/tools.py:249
 msgid "{0} page au total"
 msgid_plural "{0} pages au total"
 msgstr[0] "{0} page in total"
 msgstr[1] "{0} pages in total"
 
-#: calypso/ui/tools.py:416
+#: calypso/ui/tools.py:423
 msgid "Pages invalides"
 msgstr "Invalid pages"
 
-#: calypso/ui/tools.py:91
+#: calypso/ui/tools.py:96
 msgid "Ce document est déjà optimisé ({0}) : aucun fichier créé."
 msgstr "This document is already optimized ({0}): no file created."
 
-#: calypso/ui/tools.py:287
+#: calypso/ui/tools.py:294
 msgid "Images"
 msgstr "Images"
 
@@ -1427,7 +1431,7 @@ msgstr "Images"
 msgid "Ouvrir dans une nouvelle fenêtre"
 msgstr "Open in a New Window"
 
-#: calypso/ui/welcome.py:112 calypso/ui/window.py:234
+#: calypso/ui/welcome.py:112 calypso/ui/window.py:237
 msgid "Afficher dans le dossier"
 msgstr "Show in Folder"
 
@@ -1435,7 +1439,7 @@ msgstr "Show in Folder"
 msgid "Retirer de la liste"
 msgstr "Remove from the List"
 
-#: calypso/ui/welcome.py:32 calypso/ui/window.py:230 calypso/ui/window.py:179
+#: calypso/ui/welcome.py:32 calypso/ui/window.py:233 calypso/ui/window.py:182
 msgid "Ouvrir…"
 msgstr "Open…"
 
@@ -1447,99 +1451,109 @@ msgstr "Recent documents"
 msgid "Glissez un PDF dans cette fenêtre, ou choisissez-en un"
 msgstr "Drop a PDF into this window, or choose one"
 
-#: calypso/ui/window.py:1301
+#: calypso/ui/window.py:1362
 msgid "Ce n'est pas un document PDF valide, ou il est abîmé."
 msgstr "This is not a valid PDF document, or it is damaged."
 
-#: calypso/ui/window.py:32
+#: calypso/ui/window.py:34
 msgid "Tous les fichiers"
 msgstr "All files"
 
-#: calypso/ui/window.py:1296
+#: calypso/ui/window.py:1357
 msgid "Le fichier n'existe plus."
 msgstr "The file no longer exists."
 
-#: calypso/ui/window.py:1298
+#: calypso/ui/window.py:1359
 msgid "Accès refusé."
 msgstr "Access denied."
 
-#: calypso/ui/window.py:1300
+#: calypso/ui/window.py:1361
 msgid "Le document n'a aucune page."
 msgstr "The document has no pages."
 
-#: calypso/ui/window.py:236
+#: calypso/ui/window.py:239
 msgid "Imprimer…"
 msgstr "Print…"
 
-#: calypso/ui/window.py:241
+#: calypso/ui/window.py:244
 msgid "Première page seule"
 msgstr "First Page Alone"
 
-#: calypso/ui/window.py:254
+#: calypso/ui/window.py:257
 msgid "À propos de Calypso"
 msgstr "About Calypso"
 
-#: calypso/ui/window.py:261
+#: calypso/ui/window.py:264
 msgid "Organiser les pages…"
 msgstr "Organize Pages…"
 
-#: calypso/ui/window.py:262
+#: calypso/ui/window.py:265
 msgid "Fusionner avec d'autres PDF…"
 msgstr "Merge with Other PDFs…"
 
-#: calypso/ui/window.py:265
+#: calypso/ui/window.py:268
 msgid "Compresser…"
 msgstr "Compress…"
 
-#: calypso/ui/window.py:266
+#: calypso/ui/window.py:269
 msgid "Filigrane…"
 msgstr "Watermark…"
 
-#: calypso/ui/window.py:267 calypso/ui/window.py:1049
+#: calypso/ui/window.py:270 calypso/ui/window.py:1105
 msgid "Caviarder…"
 msgstr "Redact…"
 
-#: calypso/ui/window.py:270
+#: calypso/ui/window.py:273
 msgid "Signer…"
 msgstr "Sign…"
 
-#: calypso/ui/window.py:274
+#: calypso/ui/window.py:277
 msgid "Protéger par un mot de passe…"
 msgstr "Protect with a Password…"
 
-#: calypso/ui/window.py:275
+#: calypso/ui/window.py:278
 msgid "Retirer le mot de passe…"
 msgstr "Remove the Password…"
 
-#: calypso/ui/window.py:292
+#: calypso/ui/window.py:295
 msgid "Zoom avant"
 msgstr "Zoom In"
 
-#: calypso/ui/window.py:293
+#: calypso/ui/window.py:296
 msgid "Zoom arrière"
 msgstr "Zoom Out"
 
-#: calypso/ui/window.py:511
+#: calypso/ui/window.py:516
 msgid "Document protégé"
 msgstr "Protected document"
 
-#: calypso/ui/window.py:513
+#: calypso/ui/window.py:518
 msgid "Déverrouiller"
 msgstr "Unlock"
 
-#: calypso/ui/window.py:842
+#: calypso/ui/window.py:631
+msgid "Recharger le document ?"
+msgstr "Reload the document?"
+
+#: calypso/ui/window.py:632 calypso/ui/window.py:1312
+msgid ""
+"Les annotations et les champs remplis seront perdus si vous n'enregistrez "
+"pas."
+msgstr "Annotations and filled-in fields will be lost if you don't save."
+
+#: calypso/ui/window.py:868
 msgid "Enregistrer l'image"
 msgstr "Save the Image"
 
-#: calypso/ui/window.py:853
+#: calypso/ui/window.py:879
 msgid "Image copiée"
 msgstr "Image copied"
 
-#: calypso/ui/window.py:942
+#: calypso/ui/window.py:991
 msgid "Enregistrer d'abord ?"
 msgstr "Save first?"
 
-#: calypso/ui/window.py:943
+#: calypso/ui/window.py:992
 msgid ""
 "Les outils travaillent sur le fichier : vos annotations et les champs "
 "remplis doivent d'abord être enregistrés."
@@ -1547,198 +1561,210 @@ msgstr ""
 "The tools work on the file: your annotations and filled-in fields must be "
 "saved first."
 
-#: calypso/ui/window.py:946
+#: calypso/ui/window.py:995
 msgid "Enregistrer et continuer"
 msgstr "Save and Continue"
 
-#: calypso/ui/window.py:1090
+#: calypso/ui/window.py:1144
 msgid "Enregistrer le document caviardé"
 msgstr "Save the Redacted Document"
 
-#: calypso/ui/window.py:1255
-msgid ""
-"Les annotations et les champs remplis seront perdus si vous n'enregistrez "
-"pas."
-msgstr "Annotations and filled-in fields will be lost if you don't save."
-
-#: calypso/ui/window.py:1257
+#: calypso/ui/window.py:1314
 msgid "Ne pas enregistrer"
 msgstr "Don't Save"
 
-#: calypso/ui/window.py:135
+#: calypso/ui/window.py:138
 msgid "Panneau latéral (F9)"
 msgstr "Sidebar (F9)"
 
-#: calypso/ui/window.py:139
+#: calypso/ui/window.py:142
 msgid "Numéro de la page (Ctrl+L)"
 msgstr "Page number (Ctrl+L)"
 
-#: calypso/ui/window.py:153
+#: calypso/ui/window.py:156
 msgid "Menu principal"
 msgstr "Main menu"
 
-#: calypso/ui/window.py:158
+#: calypso/ui/window.py:161
 msgid "Rechercher (Ctrl+F)"
 msgstr "Search (Ctrl+F)"
 
-#: calypso/ui/window.py:162
+#: calypso/ui/window.py:165
 msgid "Annoter"
 msgstr "Annotate"
 
-#: calypso/ui/window.py:164
+#: calypso/ui/window.py:167
 msgid "Outils"
 msgstr "Tools"
 
-#: calypso/ui/window.py:198
+#: calypso/ui/window.py:201
 msgid "Ce document contient un formulaire à remplir"
 msgstr "This document contains a form to fill in"
 
-#: calypso/ui/window.py:199
+#: calypso/ui/window.py:202
 msgid "Compris"
 msgstr "Got It"
 
-#: calypso/ui/window.py:201
+#: calypso/ui/window.py:204
 msgid "Détails"
 msgstr "Details"
 
-#: calypso/ui/window.py:493 calypso/ui/window.py:499
+#: calypso/ui/window.py:498 calypso/ui/window.py:504
 msgid "Impossible d'ouvrir le document"
 msgstr "Unable to open the document"
 
-#: calypso/ui/window.py:508
+#: calypso/ui/window.py:513
 msgid "« {0} » est protégé par un mot de passe."
 msgstr "“{0}” is protected by a password."
 
-#: calypso/ui/window.py:778
+#: calypso/ui/window.py:801
 msgid "Enregistrer l'image sous…"
 msgstr "Save Image As…"
 
-#: calypso/ui/window.py:779
+#: calypso/ui/window.py:802
 msgid "Copier l'image"
 msgstr "Copy Image"
 
-#: calypso/ui/window.py:785
+#: calypso/ui/window.py:808
 msgid "Modifier l'annotation…"
 msgstr "Edit Annotation…"
 
-#: calypso/ui/window.py:786
+#: calypso/ui/window.py:809
 msgid "Supprimer l'annotation"
 msgstr "Delete Annotation"
 
-#: calypso/ui/window.py:798
+#: calypso/ui/window.py:821
 msgid "Copier"
 msgstr "Copy"
 
-#: calypso/ui/window.py:924
+#: calypso/ui/window.py:915
+msgid "Le document a changé sur le disque"
+msgstr "The document changed on disk"
+
+#: calypso/ui/window.py:970
 msgid "Document enregistré"
 msgstr "Document saved"
 
-#: calypso/ui/window.py:960
+#: calypso/ui/window.py:1009
 msgid "Ouvrir le dossier"
 msgstr "Open Folder"
 
-#: calypso/ui/window.py:962
+#: calypso/ui/window.py:1011
 msgid "Ouvrir"
 msgstr "Open"
 
-#: calypso/ui/window.py:1043
+#: calypso/ui/window.py:1099
 msgid "Tout effacer"
 msgstr "Clear All"
 
-#: calypso/ui/window.py:1046
+#: calypso/ui/window.py:1102
 msgid "Terminer"
 msgstr "Done"
 
-#: calypso/ui/window.py:1072
+#: calypso/ui/window.py:1128
 msgid "Tracez les zones à masquer ; un clic dans une zone la retire."
 msgstr "Draw the areas to hide; clicking an area removes it."
 
-#: calypso/ui/window.py:1088
+#: calypso/ui/window.py:1142
 msgid "Caviardage"
 msgstr "Redaction"
 
-#: calypso/ui/window.py:1090
+#: calypso/ui/window.py:1144
 msgid "caviardé"
 msgstr "redacted"
 
-#: calypso/ui/window.py:510
+#: calypso/ui/window.py:515
 msgid "Mot de passe incorrect."
 msgstr "Incorrect password."
 
-#: calypso/ui/window.py:830
+#: calypso/ui/window.py:853
 msgid "{0} - image page {1}.png"
 msgstr "{0} - image page {1}.png"
 
-#: calypso/ui/window.py:839
+#: calypso/ui/window.py:865
 msgid "Image enregistrée"
 msgstr "Image saved"
 
-#: calypso/ui/window.py:908
+#: calypso/ui/window.py:955
 msgid "Impossible d'enregistrer le document"
 msgstr "Unable to save the document"
 
-#: calypso/ui/window.py:958
+#: calypso/ui/window.py:1007
 msgid "« {0} » créé"
 msgstr "“{0}” created"
 
-#: calypso/ui/window.py:1007
+#: calypso/ui/window.py:1063
 msgid "Tracez sur la page l'emplacement de la signature"
 msgstr "Draw the place of the signature on the page"
 
-#: calypso/ui/window.py:1137
+#: calypso/ui/window.py:1191
 msgid "Annuler (Ctrl+Z)"
 msgstr "Undo (Ctrl+Z)"
 
-#: calypso/ui/window.py:1139
+#: calypso/ui/window.py:1193
 msgid "Rétablir (Ctrl+Maj+Z)"
 msgstr "Redo (Shift+Ctrl+Z)"
 
-#: calypso/ui/window.py:1254
+#: calypso/ui/window.py:1311
 msgid "Enregistrer les modifications de « {0} » ?"
 msgstr "Save changes to “{0}”?"
 
-#: calypso/ui/window.py:657
+#: calypso/ui/window.py:680
 msgid "sur {0}"
 msgstr "of {0}"
 
-#: calypso/ui/window.py:659
+#: calypso/ui/window.py:682
 msgid "({0} sur {1})"
 msgstr "({0} of {1})"
 
-#: calypso/ui/window.py:755
+#: calypso/ui/window.py:778
 msgid "Fichier introuvable"
 msgstr "File not found"
 
-#: calypso/ui/window.py:773
+#: calypso/ui/window.py:796
 msgid "Ouvrir le lien"
 msgstr "Open Link"
 
-#: calypso/ui/window.py:774
+#: calypso/ui/window.py:797
 msgid "Copier l'adresse du lien"
 msgstr "Copy Link Address"
 
-#: calypso/ui/window.py:841
+#: calypso/ui/window.py:867
 msgid "Impossible d'enregistrer l'image"
 msgstr "Unable to save the image"
 
-#: calypso/ui/window.py:863
+#: calypso/ui/window.py:889
 msgid "« {0} » retiré de la liste"
 msgstr "“{0}” removed from the list"
 
-#: calypso/ui/window.py:1073
+#: calypso/ui/window.py:916
+msgid ""
+"« {0} » a été modifié par un autre programme depuis son ouverture. Le "
+"remplacer effacerait ces modifications."
+msgstr "“{0}” was modified by another program since it was opened. Replacing it would erase those changes."
+
+#: calypso/ui/window.py:1026 calypso/ui/window.py:1036
+msgid "Impossible de rétablir l'original"
+msgstr "Unable to restore the original"
+
+#: calypso/ui/window.py:1027
+msgid "Le document a été modifié depuis : ces modifications seraient perdues."
+msgstr "The document has been modified since: those changes would be lost."
+
+#: calypso/ui/window.py:1129
 msgid "{0} zone à masquer définitivement"
 msgid_plural "{0} zones à masquer définitivement"
 msgstr[0] "{0} area to hide for good"
 msgstr[1] "{0} areas to hide for good"
 
-#: calypso/ui/window.py:1089
+#: calypso/ui/window.py:1143
 msgid "pages touchées converties en images"
 msgstr "affected pages turned into images"
 
-#: calypso/ui/window.py:770
+#: calypso/ui/window.py:793
 msgid "Aller à la page {0}"
 msgstr "Go to Page {0}"
 
-#: calypso/ui/window.py:980
-msgid "Impossible de rétablir l'original"
-msgstr "Unable to restore the original"
+#: calypso/ui/window.py:918
+msgid "Remplacer"
+msgstr "Replace"

@@ -16,6 +16,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from ..backend import pdftools  # noqa: E402
+from ..backend.jobs import ToolError  # noqa: E402
 from ..backend.render import make_texture  # noqa: E402
 from ..i18n import ntr, tr  # noqa: E402
 from ..settings import CACHE_DIR  # noqa: E402
@@ -24,6 +25,26 @@ from .progress import run_job  # noqa: E402
 
 THUMB = 130
 UNDO_DIR = os.path.join(CACHE_DIR, "undo")
+UNDO_KEEP_S = 24 * 3600
+
+
+def file_stamp(path: str):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return st.st_size, st.st_mtime_ns
+
+
+def sweep_undo():
+    """Copies pour « Annuler » de plus d'un jour effacées (au démarrage) : elles restaient pour toujours.
+    ctime : copy2 garde la date du document, qui peut avoir des années."""
+    try:
+        for e in os.scandir(UNDO_DIR):
+            if e.is_file(follow_symlinks=False) and time.time() - e.stat(follow_symlinks=False).st_ctime > UNDO_KEEP_S:
+                os.unlink(e.path)
+    except OSError:
+        pass
 
 
 class PageOrganizer(Adw.Window):
@@ -33,6 +54,7 @@ class PageOrganizer(Adw.Window):
                          default_height=min(820, max(600, window.get_height())))
         self.window = window
         self.doc = window.document
+        self.stamp = window._stamp                # fichier que montrent les miniatures
         self.items = [[i, 0] for i in range(self.doc.n_pages)]     # [page d'origine, rotation ajoutée]
         self._thumbs: dict = {}
         self._wanted: list = []
@@ -289,10 +311,13 @@ class PageOrganizer(Adw.Window):
             return
         w = self.window
         src, pw, order = w.path, w.password, self._order()
-        backup = os.path.join(UNDO_DIR, f"{int(time.time())}-{os.path.basename(src)}")
+        backup = os.path.join(UNDO_DIR, f"{time.time_ns()}.pdf")
+        stamp = self.stamp
 
         def work(job):
             import shutil
+            if stamp and file_stamp(src) != stamp:
+                raise ToolError(tr("Le document a changé sur le disque entre-temps : rien n'a été modifié."))
             os.makedirs(UNDO_DIR, mode=0o700, exist_ok=True)
             shutil.copy2(src, backup)
             return pdftools.arrange(job, src, order, src, pw, replace=True)
@@ -306,12 +331,11 @@ class PageOrganizer(Adw.Window):
         src, pw, order = w.path, w.password, self._order()
 
         def chosen(dst):
-            if not dst.lower().endswith(".pdf"):
-                dst += ".pdf"
+            dst = pdftools.with_ext(dst)
             self._changed = False
             self.close()
             # « Enregistrer sous » vers le fichier ouvert lui-même : remplacement voulu
-            replace = os.path.abspath(dst) == os.path.abspath(src)
+            replace = os.path.realpath(dst) == os.path.realpath(src)
             run_job(w, tr("Réorganisation des pages"),
                     lambda j: pdftools.arrange(j, src, order, dst, pw, replace=replace),
                     lambda job: w.reopen_after_tool(pw, tr("Pages réorganisées")) if replace
@@ -326,10 +350,9 @@ class PageOrganizer(Adw.Window):
         src, pw, order = w.path, w.password, self._order(sel)
 
         def chosen(dst):
-            if not dst.lower().endswith(".pdf"):
-                dst += ".pdf"
+            dst = pdftools.with_ext(dst)
             run_job(w, tr("Extraction de {0} pages").format(len(order)),
-                    lambda j: pdftools.arrange(j, src, order, dst, pw), lambda job: w.tool_result(job.result))
+                    lambda j: pdftools.arrange(j, src, order, dst, pw, whole=False), lambda job: w.tool_result(job.result))
         choose_save(self, tr("Extraire la sélection"), pdftools.suggest_output(src, tr("extrait")), chosen)
 
     def split(self):

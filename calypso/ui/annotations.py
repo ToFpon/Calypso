@@ -242,6 +242,7 @@ class Annotator:
             self._annot_pop = AnnotPopover(self)
         self._annot_pop.load(info, new)
         self._popover = self._annot_pop
+        self.win._sync_actions()
         self._annot_pop.popup()
 
     def close_popover(self, commit: bool = True):
@@ -280,6 +281,7 @@ class Annotator:
             self._editor_keys(entry)
             entry._calypso_done = lambda ok: ok and self.set_field(field, entry.get_text())
             self.view.open_editor(entry, field.page, field.rect)
+            self.win._sync_actions()            # Ctrl+S possible dès la saisie du premier champ
         elif kind == "multiline":
             tv = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, css_classes=["calypso-field"])
             tv.get_buffer().set_text(shown(doc.field_value(field)))
@@ -293,6 +295,7 @@ class Annotator:
                     self.set_field(field, b.get_text(b.get_start_iter(), b.get_end_iter(), False))
             sw._calypso_done = done
             self.view.open_editor(sw, field.page, field.rect)
+            self.win._sync_actions()
         elif kind in ("combo", "list"):
             self._choice_popover(field)
 
@@ -302,6 +305,7 @@ class Annotator:
         def key(_c, keyval, _code, state):
             if keyval == Gdk.KEY_Escape:
                 self.view.close_editor(commit=False)
+                self.win._sync_actions()
                 self.view.grab_focus()
                 return True
             if keyval == Gdk.KEY_Tab:
